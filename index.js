@@ -13,3 +13,4 @@ export {
   getPossibleEpochMs,
   zonedToEpochMs
 } from './lib/zone.js'
+export { parseIxdtf, formatIxdtf, parseOffset, formatOffset } from './lib/ixdtf.js'
