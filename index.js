@@ -14,3 +14,4 @@ export {
   zonedToEpochMs
 } from './lib/zone.js'
 export { parseIxdtf, formatIxdtf, parseOffset, formatOffset } from './lib/ixdtf.js'
+export { parseDuration, formatDuration, addZonedDuration, diffZoned } from './lib/duration.js'
