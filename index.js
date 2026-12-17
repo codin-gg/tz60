@@ -17,3 +17,5 @@ export { parseIxdtf, formatIxdtf, parseOffset, formatOffset } from './lib/ixdtf.
 export { parseDuration, formatDuration, addZonedDuration, diffZoned } from './lib/duration.js'
 export { parseCron } from './lib/cron-parser.js'
 export { CronSchedule, CronTimer } from './lib/cron.js'
+export { parseRRule } from './lib/rrule-parser.js'
+export { RRuleSchedule } from './lib/rrule.js'
