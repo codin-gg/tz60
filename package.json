@@ -4,6 +4,7 @@
   "description": "Zero-dependency IANA timezone, RFC 9557 IXDTF, ISO-8601 duration, DST-safe cron and RFC 5545 RRULE engine built on native Intl.DateTimeFormat",
   "type": "module",
   "main": "./index.js",
+  "sideEffects": false,
   "exports": {
     ".": "./index.js"
   },
@@ -20,7 +21,8 @@
     "test": "node --test",
     "lint": "eslint .",
     "coverage": "node --test --experimental-test-coverage --test-coverage-lines=95 --test-coverage-functions=95",
-    "bench": "node bench/run.js"
+    "bench": "node bench/run.js",
+    "prepublishOnly": "npm run lint && npm run coverage"
   },
   "keywords": [
     "timezone",
