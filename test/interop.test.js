@@ -24,17 +24,17 @@ describe('Native OS libc tzdata Interop (`TZ=<zone> date`)', () => {
     const zones = [
       'Europe/Malta',
       'America/New_York',
-      'Asia/Kathmandu',      // +05:45 (45-minute offset!)
+      'Asia/Kathmandu', // +05:45 (45-minute offset!)
       'Australia/Lord_Howe', // +10:30 / +11:00 (30-minute DST shift!)
-      'Pacific/Chatham',     // +12:45 / +13:45
-      'Pacific/Marquesas'    // -09:30
+      'Pacific/Chatham', // +12:45 / +13:45
+      'Pacific/Marquesas' // -09:30
     ]
 
     const probeEpochs = [
       1774746600, // March 2026
       1782000000, // June 2026
       1792930000, // Oct 2026
-      1797800000  // Dec 2026
+      1797800000 // Dec 2026
     ]
 
     for (const tz of zones) {

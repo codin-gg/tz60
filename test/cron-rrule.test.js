@@ -51,7 +51,7 @@ describe('tz60: Timezone-Aware Cron (5/6-field, L, W, #) & RFC 5545 RRULE', () =
     assert.deepEqual(out, [
       '2026-12-21T10:00:00.000+01:00[Europe/Malta]', // Mon
       '2026-12-25T10:00:00.000+01:00[Europe/Malta]', // Fri (Wed excluded!)
-      '2026-12-28T10:00:00.000+01:00[Europe/Malta]'  // Mon (4th candidate generated, 3 yielded after EXDATE)
+      '2026-12-28T10:00:00.000+01:00[Europe/Malta]' // Mon (4th candidate generated, 3 yielded after EXDATE)
     ])
   })
 })
