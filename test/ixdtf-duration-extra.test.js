@@ -30,7 +30,7 @@ describe('ixdtf parser and formatter options', () => {
     assert.equal(parseIxdtf('2026-12-20').epochMs, Date.UTC(2026, 11, 20))
     assert.equal(parseIxdtf('2026-12-20T10:00', { timeZone: 'Asia/Kathmandu' }).epochMs, Date.UTC(2026, 11, 20, 4, 15))
     assert.equal(parseIxdtf('2026-12-20T10:00+01:00', { timeZone: 'Asia/Kathmandu' }).epochMs, Date.UTC(2026, 11, 20, 9))
-    assert.equal(parseIxdtf('2026-12-31T23:59:60Z').second, 59)
+    assert.throws(() => parseIxdtf('2026-12-31T23:59:60Z'), code('ERR_INVALID_IXDTF'))
     assert.equal(parseIxdtf('+012026-01-01T00:00Z').year, 12026)
     assert.equal(parseIxdtf('2026-01-01T00:00[!UTC]').critical, true)
     assert.equal(parseIxdtf('2026-01-01T00:00Z[x-foo=bar][u-ca=gregory]').calendar, 'gregory')
