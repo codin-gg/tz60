@@ -154,7 +154,7 @@ describe('rrule parser and schedule edge cases', () => {
     assert.deepEqual(take({ dtstart: '2026-03-27T09:00:00[Europe/Malta]', rrule: 'FREQ=DAILY;BYDAY=SA,SU;BYMONTHDAY=28,29,-1' }, 3), [
       '2026-03-28T09:00:00+01:00', '2026-03-29T09:00:00+02:00', '2026-05-31T09:00:00+02:00'
     ])
-    assert.deepEqual(new RRuleSchedule({ dtstart: 0, rrule: 'FREQ=MONTHLY;BYMONTH=2;BYMONTHDAY=30' }).take(1), [])
+    assert.throws(() => new RRuleSchedule({ dtstart: 0, rrule: 'FREQ=MONTHLY;BYMONTH=2;BYMONTHDAY=30' }), code('ERR_UNSATISFIABLE_SCHEDULE'))
   })
 
   it('steps sub-daily frequencies by exact elapsed time', () => {

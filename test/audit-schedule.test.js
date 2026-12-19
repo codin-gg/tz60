@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { TzError, CronSchedule } from '../index.js'
+import { TzError, CronSchedule, RRuleSchedule } from '../index.js'
 
 const code = (expected) => (err) => err instanceof TzError && err.code === expected
 const iso = (ms) => new Date(ms).toISOString()
@@ -46,5 +46,39 @@ describe('audit: impossible and sparse cron schedules', () => {
     assert.equal(iso(out), '2044-02-28T23:00:00.000Z') // Mon 2044-02-29 00:00 CET
     assert.ok(ms < 100, `took ${ms}ms`)
     assert.equal(fifthMonday.prev(out), Date.parse('2016-02-28T23:00:00Z'))
+  })
+})
+
+describe('audit: impossible and sparse rrule schedules', () => {
+  const dtstart = '2026-12-21T10:00:00[Europe/Malta]' // Monday
+
+  it('rejects rules whose BYxxx filters can never produce a date', () => {
+    const impossible = [
+      'FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=30',
+      'FREQ=MONTHLY;BYMONTH=4,6,9,11;BYMONTHDAY=31',
+      'FREQ=MONTHLY;BYDAY=5FR;BYMONTHDAY=1',
+      'FREQ=DAILY;INTERVAL=7;BYDAY=TU',
+      'FREQ=WEEKLY;BYMONTH=2;BYMONTHDAY=30',
+      'FREQ=HOURLY;BYMONTH=2;BYMONTHDAY=-30',
+      'FREQ=SECONDLY;BYMONTH=2;BYMONTHDAY=30'
+    ]
+    for (const rrule of impossible) {
+      const { ms } = timed(() => assert.throws(() => new RRuleSchedule({ dtstart, rrule }), code('ERR_UNSATISFIABLE_SCHEDULE'), rrule))
+      assert.ok(ms < 250, `${rrule} took ${ms}ms`)
+    }
+  })
+
+  it('terminates iteration of stride-unreachable sub-daily rules within one 400-year cycle', () => {
+    const weeklyHours = new RRuleSchedule({ dtstart, rrule: 'FREQ=HOURLY;INTERVAL=168;BYDAY=TU' }) // every Monday, never Tuesday
+    const { out, ms } = timed(() => weeklyHours.take(1))
+    assert.deepEqual(out, [])
+    assert.ok(ms < 2000, `took ${ms}ms`)
+  })
+
+  it('generates yearly leap-day rules across the 2100 century gap', () => {
+    const leap = new RRuleSchedule({ dtstart: '2096-02-29T12:00:00Z[UTC]', rrule: 'FREQ=YEARLY;COUNT=3' })
+    assert.deepEqual([...leap].map(iso), ['2096-02-29T12:00:00.000Z', '2104-02-29T12:00:00.000Z', '2108-02-29T12:00:00.000Z'])
+    const sparse = new RRuleSchedule({ dtstart: '2026-01-01T00:00:00Z[UTC]', rrule: 'FREQ=MONTHLY;BYMONTH=2;BYDAY=5MO;COUNT=1' })
+    assert.deepEqual([...sparse].map(iso), ['2044-02-29T00:00:00.000Z'])
   })
 })
