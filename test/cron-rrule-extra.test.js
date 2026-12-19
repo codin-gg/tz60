@@ -35,8 +35,7 @@ describe('cron parser and schedule edge cases', () => {
     assert.deepEqual(either.take(3, { after: at('2026-02-01T00:00:00Z') }).map(iso), [
       '2026-02-06T00:00:00.000Z', '2026-02-13T00:00:00.000Z', '2026-02-20T00:00:00.000Z'
     ])
-    assert.equal(new CronSchedule('0 0 30 2 *').next(0), null)
-    assert.equal(new CronSchedule('0 0 30 2 *').prev(0), null)
+    assert.throws(() => new CronSchedule('0 0 30 2 *'), code('ERR_UNSATISFIABLE_SCHEDULE'))
   })
 
   it('walks backwards symmetrically across dst gaps and folds', () => {
@@ -105,8 +104,6 @@ describe('cron parser and schedule edge cases', () => {
     })
     assert.deepEqual(errors, ['boom'])
     assert.equal(failing.schedule.expression, '* * * * * *')
-    const never = new CronTimer('0 0 30 2 *').start()
-    assert.equal(never.running, false)
   })
 })
 
