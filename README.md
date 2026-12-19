@@ -22,7 +22,7 @@ zonedToEpochMs(wall, 'Europe/Malta', { disambiguation: 'reject' })  // throws ER
 
 - **Fold** (fall-back, the wall time happens twice): `'compatible'` and `'earlier'` pick the first instant, `'later'` picks the second, `'reject'` throws.
 - **Gap** (spring-forward, the wall time never happens): `'compatible'` and `'later'` move forward by the gap length, `'earlier'` moves back by it, `'reject'` throws `ERR_NONEXISTENT_TIME`.
-- **Default** is `'later'`, so a wall time read back from a fold's second pass round-trips to the same instant. Pass `'compatible'` explicitly to get Temporal's default.
+- **Default** is `'compatible'` everywhere (`zonedToEpochMs`, `parseIxdtf`, `addZonedDuration`, `RRuleSchedule`), matching TC39 Temporal and RFC 5545: the earlier instant on folds, the later one on gaps.
 
 Each zone gets one `Intl.DateTimeFormat`, kept in an LRU cache. Building a new formatter on every call is about 10× slower (see `npm run bench`).
 

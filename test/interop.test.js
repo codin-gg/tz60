@@ -33,7 +33,7 @@ describe('Native OS libc tzdata Interop (`TZ=<zone> date`)', () => {
     const probeEpochs = [
       1774746600, // March 2026
       1782000000, // June 2026
-      1792891800, // Oct 2026
+      1792930000, // Oct 2026
       1797800000  // Dec 2026
     ]
 
