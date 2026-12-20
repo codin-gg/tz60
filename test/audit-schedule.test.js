@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { TzError, CronSchedule, RRuleSchedule } from '../index.js'
+import { TzError, CronSchedule, CronTimer, RRuleSchedule, parseCron } from '../index.js'
+import { nextWall, prevWall } from '../lib/cron-match.js'
 
 const code = (expected) => (err) => err instanceof TzError && err.code === expected
 const iso = (ms) => new Date(ms).toISOString()
@@ -46,6 +47,25 @@ describe('audit: impossible and sparse cron schedules', () => {
     assert.equal(iso(out), '2044-02-28T23:00:00.000Z') // Mon 2044-02-29 00:00 CET
     assert.ok(ms < 100, `took ${ms}ms`)
     assert.equal(fifthMonday.prev(out), Date.parse('2016-02-28T23:00:00Z'))
+  })
+
+  it('bounds schedules whose only matches fall into skipped dst gaps', () => {
+    // 02:30 on the 2nd Sunday of March never exists in New York since 2007 (nor on Malta's last March Sunday)
+    for (const [expr, timeZone, lastRun] of [['30 2 * 3 SUN#2', 'America/New_York', '2006-03-12T07:30:00Z'], ['30 2 * 3 SUN#5', 'Europe/Malta', '1980-03-30T01:30:00Z']]) {
+      const skip = new CronSchedule(expr, { timeZone, dstGap: 'skip' })
+      const { out, ms } = timed(() => skip.next(Date.parse('2026-01-01T00:00:00Z')))
+      assert.equal(out, null)
+      assert.ok(ms < 500, `${expr} took ${ms}ms`)
+      assert.equal(skip.prev(Date.parse('2026-01-01T00:00:00Z')), Date.parse(lastRun))
+      assert.deepEqual([...skip.iterate({ after: Date.parse('2026-01-01T00:00:00Z') })], [])
+      assert.equal(new CronTimer(skip).start().running, false)
+    }
+  })
+
+  it('guards the raw wall-clock search with a 400-year horizon', () => {
+    const impossible = parseCron('0 0 31 2 *')
+    assert.throws(() => nextWall(impossible, 0), code('ERR_UNSATISFIABLE_SCHEDULE'))
+    assert.throws(() => prevWall(impossible, 0), code('ERR_UNSATISFIABLE_SCHEDULE'))
   })
 })
 

@@ -83,7 +83,7 @@ timer.stop() // or `using timer = ...` (Node 24+) to stop it on scope exit
 - **Day matching:** when both day-of-month and day-of-week are restricted, either one can match (OR). If one of them is `*`, only the other applies.
 - **DST gaps:** `dstGap: 'coalesce'` (the default) fires once at the transition instant. `'skip'` drops that run.
 - **DST folds:** a fixed hour like `30 2 * * *` fires once, on the first pass. Wildcard or step hours (`0 * * * *`) fire in both real hours.
-- **Impossible schedules** such as `0 0 31 2 *` or `0 0 31 4,6,9,11 *` throw `ERR_UNSATISFIABLE_SCHEDULE` at construction; every search is bounded by one 400-year Gregorian cycle.
+- **Impossible schedules** such as `0 0 31 2 *` or `0 0 31 4,6,9,11 *` throw `ERR_UNSATISFIABLE_SCHEDULE` at construction; every search is bounded by one 400-year Gregorian cycle, so a schedule that only matches skipped DST gaps (`30 2 * 3 SUN#2` in New York with `dstGap: 'skip'`) returns `null` instead of spinning.
 - **`CronTimer`:** re-arms against the absolute next run time so it doesn't drift. Its timer is unref'd by default, it emits `'tick'` and `'error'`, and sleeps longer than setTimeout's 2³¹−1 ms limit (~24.8 days) are chunked.
 
 ## RRULE
