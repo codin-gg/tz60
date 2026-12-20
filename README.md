@@ -116,7 +116,7 @@ Every failure throws a `TzError` with a stable `code`: `ERR_INVALID_TIMEZONE`, `
 
 ```sh
 npm test          # node --test, including TZ=<zone> date libc cross-checks
-npm run coverage  # requires at least 95% line and function coverage
+npm run coverage  # gates >= 99% lines, >= 94% branches, >= 98% functions
 npm run lint      # neostandard
 npm run bench
 ```
