@@ -2,28 +2,6 @@
   "name": "tz60",
   "version": "0.1.0",
   "description": "Zero-dependency IANA timezone, RFC 9557 IXDTF, ISO-8601 duration, DST-safe cron and RFC 5545 RRULE engine built on native Intl.DateTimeFormat",
-  "type": "module",
-  "main": "./index.js",
-  "sideEffects": false,
-  "exports": {
-    ".": "./index.js"
-  },
-  "files": [
-    "index.js",
-    "lib/",
-    "LICENSE",
-    "README.md"
-  ],
-  "engines": {
-    "node": ">=22"
-  },
-  "scripts": {
-    "test": "node --test",
-    "lint": "eslint .",
-    "coverage": "node --test --experimental-test-coverage --test-coverage-lines=99 --test-coverage-branches=94 --test-coverage-functions=98",
-    "bench": "node bench/run.js",
-    "prepublishOnly": "npm run lint && npm run coverage"
-  },
   "keywords": [
     "timezone",
     "iana",
@@ -37,11 +15,45 @@
     "rfc5545",
     "intl"
   ],
-  "author": "Ivo von Putzer Reibegg <ivo.putzer@gmail.com>",
+  "homepage": "https://github.com/codin-gg/tz60#readme",
+  "bugs": {
+    "url": "https://github.com/codin-gg/tz60/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codin-gg/tz60.git"
+  },
   "license": "MIT",
-  "dependencies": {},
+  "author": "Ivo von Putzer Reibegg <ivo.putzer@gmail.com>",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "main": "./index.js",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint .",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-lines=99 --test-coverage-branches=94 --test-coverage-functions=98",
+    "lcov": "node --test --experimental-test-coverage --test-coverage-lines=99 --test-coverage-branches=94 --test-coverage-functions=98 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info",
+    "bench": "node bench/run.js",
+    "prepublishOnly": "npm run lint && npm run coverage"
+  },
   "devDependencies": {
     "eslint": "^10.17.0",
     "neostandard": "^0.14.2"
-  }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false
 }
