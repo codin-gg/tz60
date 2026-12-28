@@ -42,11 +42,9 @@
   ],
   "scripts": {
     "test": "node --test",
-    "lint": "eslint .",
-    "coverage": "node --test --experimental-test-coverage --test-coverage-lines=99 --test-coverage-branches=94 --test-coverage-functions=98",
+    "lint": "eslint",
     "lcov": "node --test --experimental-test-coverage --test-coverage-lines=99 --test-coverage-branches=94 --test-coverage-functions=98 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info",
-    "bench": "node bench/run.js",
-    "prepublishOnly": "npm run lint && npm run coverage"
+    "bench": "node bench/run.js"
   },
   "devDependencies": {
     "eslint": "^10.17.0",

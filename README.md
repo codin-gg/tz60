@@ -123,9 +123,9 @@ Every failure throws a `TzError` with a stable `code`: `ERR_INVALID_TIMEZONE`, `
 ## Development
 
 ```sh
-npm test          # node --test, including TZ=<zone> date libc cross-checks
-npm run coverage  # gates >= 99% lines, >= 94% branches, >= 98% functions
-npm run lint      # neostandard
+npm test      # node --test, including TZ=<zone> date libc cross-checks
+npm run lcov  # gates >= 99% lines, >= 94% branches, >= 98% functions and writes lcov.info
+npm run lint  # neostandard
 npm run bench
 ```
 
