@@ -1,4 +1,12 @@
 # tz60
+[![ci](https://img.shields.io/github/actions/workflow/status/codin-gg/tz60/ci.yml?style=flat-square&label=ci)](https://github.com/codin-gg/tz60/actions/workflows/ci.yml)
+[![cd](https://img.shields.io/github/actions/workflow/status/codin-gg/tz60/cd.yml?style=flat-square&label=cd)](https://github.com/codin-gg/tz60/actions/workflows/cd.yml)
+[![dependencies](https://img.shields.io/badge/dependencies-0-blue.svg?style=flat-square&colorB=44CC11)](package.json)
+[![linter](https://img.shields.io/badge/style-neostandard-brightgreen.svg?style=flat-square)](https://github.com/neostandard/neostandard)
+[![coverage](https://img.shields.io/coverallsCoverage/github/codin-gg/tz60?branch=main&style=flat-square)](https://coveralls.io/github/codin-gg/tz60?branch=main)
+[![node](https://img.shields.io/badge/node-22%2B-blue.svg?style=flat-square)](https://nodejs.org/docs/latest-v22.x/api)
+[![version](https://img.shields.io/npm/v/tz60.svg?style=flat-square&colorB=007EC6)](https://www.npmjs.com/package/tz60)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square&colorB=007EC6)](https://spdx.org/licenses/MIT)
 
 Zero-dependency IANA time zones, RFC 9557 (IXDTF) timestamps, ISO-8601 durations, a DST-safe 5/6-field cron and an RFC 5545 `RRULE` engine for Node.js ≥ 22. It uses V8's own `Intl.DateTimeFormat` zone tables, so there's no tzdata bundled.
 
