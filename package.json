@@ -1,6 +1,6 @@
 {
   "name": "tz60",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency IANA timezone, RFC 9557 IXDTF, ISO-8601 duration, DST-safe cron and RFC 5545 RRULE engine built on native Intl.DateTimeFormat",
   "keywords": [
     "timezone",
